@@ -69,3 +69,9 @@ Base: `7abe4f7` on `main`. This document describes the changes on `feat/portfoli
 - Admin sidebar is sticky on desktop and becomes a sticky horizontally scrollable menu on mobile.
 - Owner will provide real content; no unverified portfolio facts were invented or written to production.
 - Existing project/media association, preview, upload, isolated database CRUD tests and UI feedback work remain outstanding.
+
+## Editorial UI completion
+
+- Added local design system skill `.agent/skills/portfolio-ui-design/SKILL.md` defining Vietnamese-first typography (`Be Vietnam Pro`, `Newsreader`, `JetBrains Mono` via `next/font/google`), Tailwind v4 tokens, Pale Sage + Deep Forest Ink + Terracotta Rust palette, spacing rhythm, and responsive rules.
+- Redesigned public homepage (`/`), dedicated Case Study page (`/projects/[slug]`), Admin CMS (`/admin`) with collapsible item disclosures and responsive 2-column form grids, and error/loading/setup views.
+- Verified with `npm run lint`, `npm run typecheck`, `npm test` (17/17 pass), and `npm run build` (production webpack build pass).
