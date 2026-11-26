@@ -5,7 +5,7 @@ Kiểm tra chỉ đọc Neon production ngày 19/11/2026. Không lưu thông tin
 | Nội dung | Hiện có | Trạng thái | Cần bổ sung / nguồn xác minh |
 |---|---|---|---|
 | Profile | 1 hồ sơ có họ tên | Cần xác minh (không có trạng thái draft) | Chủ sở hữu xác minh tên; bổ sung headline, giới thiệu, địa điểm, email, avatar, GitHub, LinkedIn và CV nếu muốn công khai. |
-| Skills | 0 | Thiếu | Danh sách kỹ năng và nhóm thực tế do chủ sở hữu cung cấp. |
+| Skills | 10 kỹ năng (Frontend, Backend, Ngôn ngữ lập trình) | Đã nhập theo yêu cầu chủ sở hữu | HTML, CSS, React.js, Node.js, Express.js, PHP, JavaScript, TypeScript, C++, Java. |
 | Projects | 0 | Thiếu | Tên, mô tả, vai trò, hình ảnh, công nghệ, liên kết được phép công khai và case study thực tế. Nhập dưới dạng draft trước khi duyệt. |
 | Experience | 0 | Thiếu | Tổ chức, vị trí, thời gian và mô tả được chủ sở hữu xác nhận. |
 | Education | 0 | Thiếu | Trường, ngành, bằng cấp và thời gian được chủ sở hữu xác nhận. |
