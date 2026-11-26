@@ -1,38 +1,30 @@
 import type { Metadata } from "next";
-import { Be_Vietnam_Pro, JetBrains_Mono, Newsreader } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 
-const sans = Be_Vietnam_Pro({
+const plexSans = IBM_Plex_Sans({
   subsets: ["latin", "vietnamese"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-sans",
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-plex-sans",
   display: "swap",
 });
 
-const serif = Newsreader({
+const plexMono = IBM_Plex_Mono({
   subsets: ["latin", "vietnamese"],
   weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-serif",
-  display: "swap",
-});
-
-const mono = JetBrains_Mono({
-  subsets: ["latin", "vietnamese"],
-  weight: ["400", "500"],
-  variable: "--font-mono",
+  variable: "--font-plex-mono",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Portfolio",
-  description: "Software engineer portfolio",
+  title: "Portfolio & Admin CMS",
+  description: "Hồ sơ năng lực kỹ thuật, dự án và hệ thống quản trị nội dung cá nhân.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="vi" className={`${sans.variable} ${serif.variable} ${mono.variable}`}>
-      <body>{children}</body>
+    <html lang="vi" className={`${plexSans.variable} ${plexMono.variable}`}>
+      <body className="bg-surface font-body text-on-surface antialiased">{children}</body>
     </html>
   );
 }

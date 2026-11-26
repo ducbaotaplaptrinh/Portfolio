@@ -75,3 +75,11 @@ Base: `7abe4f7` on `main`. This document describes the changes on `feat/portfoli
 - Added local design system skill `.agent/skills/portfolio-ui-design/SKILL.md` defining Vietnamese-first typography (`Be Vietnam Pro`, `Newsreader`, `JetBrains Mono` via `next/font/google`), Tailwind v4 tokens, Pale Sage + Deep Forest Ink + Terracotta Rust palette, spacing rhythm, and responsive rules.
 - Redesigned public homepage (`/`), dedicated Case Study page (`/projects/[slug]`), Admin CMS (`/admin`) with collapsible item disclosures and responsive 2-column form grids, and error/loading/setup views.
 - Verified with `npm run lint`, `npm run typecheck`, `npm test` (17/17 pass), and `npm run build` (production webpack build pass).
+
+## Stitch Carbon UI alignment & CMS enhancements
+
+- Updated `.agent/skills/portfolio-ui-design/SKILL.md`, `src/app/layout.tsx`, and `src/app/globals.css` to match Stitch project `15923493783826452447` ("Carbon — Enterprise System"): `IBM Plex Sans` + `IBM Plex Mono` (`vietnamese` subset), `#ffffff` / `#f4f4f4` layered surfaces, `#0f62fe` IBM Blue primary actions, `#198038` status indicators, `#da1e28` error tokens, and `#e0e0e0` structural hairlines.
+- Built `/projects` archive page with category/role filter tabs, search, sort, and slide-over Case Study preview drawer, plus updated `/projects/[slug]` detail layout and `/` home layout using real PostgreSQL data (no invented placeholder metrics).
+- Built `/contact` engagement page and quick contact gateway form wired to `contact_messages` via `submitContact` with Zod validation, honeypot field, and durable PostgreSQL-backed rate limiting.
+- Upgraded `/admin` into a persistent Carbon sidebar workspace with `Tổng quan` (Overview), `Dự án CMS` (Carbon table, bulk actions, slide-in CRUD drawer with project skill associations and media quick-pick), `Hồ sơ & Nội dung`, `Tin nhắn liên hệ` (Inquiries inbox), and `Cấu hình`.
+- Verified with `npm run lint` (0 errors/warnings), `npm run typecheck`, `npm test` (21/21 pass), and `npm run build`.
