@@ -1,4 +1,5 @@
 "use client";
+import { InterfaceContentForm } from "./interface-content-form";
 import { useActionState } from "react";
 import type { siteSettings } from "@/db/schema";
 import { saveSettings } from "./settings-actions";
@@ -8,7 +9,7 @@ type Settings = typeof siteSettings.$inferSelect;
 export function SettingsForm({ settings }: { settings?: Settings }) {
   const [state, action, pending] = useActionState(saveSettings, { ok: false, message: "" });
   return (
-    <section className="bg-surface-container-low border border-outline-variant/70 p-6">
+    <><section className="bg-surface-container-low border border-outline-variant/70 p-6">
       <div className="pb-4 mb-6 border-b border-outline-variant/60">
         <h2 className="text-lg font-headline font-semibold text-on-surface">
           Cấu hình website &amp; SEO
@@ -93,6 +94,6 @@ export function SettingsForm({ settings }: { settings?: Settings }) {
           )}
         </div>
       </form>
-    </section>
+    </section><InterfaceContentForm value={settings?.content}/></>
   );
 }

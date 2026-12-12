@@ -1,3 +1,4 @@
+import { settingsColumns } from "@/db/settings-columns";
 import "server-only";
 import { and, asc, eq } from "drizzle-orm";
 import { database } from "./index";
@@ -38,21 +39,23 @@ export async function getPublicContent() {
     db.select().from(skills).orderBy(asc(skills.displayOrder), asc(skills.name)),
     db.select().from(experiences).orderBy(asc(experiences.displayOrder)),
     db.select().from(education),
-    db.select().from(siteSettings).limit(1),
+    db.select(settingsColumns()).from(siteSettings).limit(1),
     db
       .select({ projectId: projectSkills.projectId, skill: skills })
       .from(projectSkills)
       .innerJoin(skills, eq(projectSkills.skillId, skills.id))
+      .innerJoin(projects, eq(projectSkills.projectId, projects.id))
+      .where(eq(projects.status, "published"))
       .orderBy(asc(skills.displayOrder), asc(skills.name)),
   ]);
 
   return {
-    profile: profile[0],
+    profile: profile[0] as (typeof profile)[number] | undefined,
     work,
     abilities,
     history,
     study,
-    settings: settings[0],
+    settings: settings[0] as (typeof settings)[number] | undefined,
     projectSkillsMap: groupSkillsByProject(skillLinks),
   };
 }
@@ -81,6 +84,6 @@ export async function getPublishedProject(slug: string) {
 }
 
 export async function getPublicSettings() {
-  const [settings] = await database().select().from(siteSettings).limit(1);
+  const [settings] = await database().select(settingsColumns()).from(siteSettings).limit(1);
   return settings;
 }

@@ -83,3 +83,29 @@ Base: `7abe4f7` on `main`. This document describes the changes on `feat/portfoli
 - Built `/contact` engagement page and quick contact gateway form wired to `contact_messages` via `submitContact` with Zod validation, honeypot field, and durable PostgreSQL-backed rate limiting.
 - Upgraded `/admin` into a persistent Carbon sidebar workspace with `Tổng quan` (Overview), `Dự án CMS` (Carbon table, bulk actions, slide-in CRUD drawer with project skill associations and media quick-pick), `Hồ sơ & Nội dung`, `Tin nhắn liên hệ` (Inquiries inbox), and `Cấu hình`.
 - Verified with `npm run lint` (0 errors/warnings), `npm run typecheck`, `npm test` (21/21 pass), and `npm run build`.
+
+## Project image upload follow-up
+
+- Added authenticated, same-origin server upload for project cover images. JPEG/PNG/WebP up to 4 MiB are decoded, size-limited and converted to WebP before upload to a configured Vercel Blob public store; uploaded URLs are recorded in the media library and selected in the project editor. The project must be saved separately.
+- Added a project description field to the editor and validation, preserving existing values when the field is omitted. Existing role, dates, skills, demo and repository links remain editable.
+- Upload requires BLOB_READ_WRITE_TOKEN and a public Blob store. Blob URLs are public even for draft projects; uploaded files remain in the library if the editor is canceled. Metadata deletion does not delete Blob files. No storage service was provisioned.
+- Unit tests exercise image decoding, rejection and description validation. Live upload, authenticated browser interaction and database integration are not verified without configured storage and an isolated database; no production test writes were performed.
+
+## Local project image storage
+
+- At the owner's request, project images are stored under `public/uploads/projects` on a persistent local/server filesystem and served through a read-only route. Upload is explicitly disabled on Vercel because runtime files are ephemeral. Deployment requires committing desired public images and redeploying, or using a persistent server. Database metadata and uploaded files need to be backed up together.
+- Authentication, same-origin checks, image decoding and file size restrictions are retained. Production upload/CRUD is untested.
+
+## UI and interface content (12/12/2026)
+
+- Added a full-screen minimum-height Hero with two outlined JavaScript layers, shared spacing and restrained hover/focus states. Missing images use text layouts; empty sections and their Hero CTA are hidden. Removed unsupported availability/status/metric claims.
+- Added typed, validated interface content editing, FAQ and section controls under Settings. Migration 0002 adds site_settings.content; not applied to production. Public reads remain compatible with the old schema. See docs/UI_CONTENT.md.
+- Preserved the existing uncommitted local image upload work. Production personal data was not modified. Database write/authorization integration remains SKIPPED pending an isolated database; storage work has separate tests.
+
+### UI verification results
+
+- Local lint, typecheck, production build and 31 tests PASS. Migration 0002 was generated only. No database writes or migration were run in this phase.
+- Browser: home, project archive, contact and published project detail checked at 320/375/768/1024/1440/1920 px without horizontal overflow. Hero has two outline layers and minimum viewport height. Tests with name-only/full/long/error fixtures confirmed sections hide and long content expands the Hero.
+- Hover transform, reduced-motion suppression and keyboard focus verified. CSS zoom 200% checked; native browser zoom was not independently verified. Browser fixture checks use SSR markup with actual compiled CSS, not a live test database.
+- Logged-in Admin save, authorization over HTTP and database read/write round-trip remain SKIPPED: no isolated test database configured. Existing menu positioning was retained.
+- Source images already present in public/uploads are left untouched and uncommitted. Upload code is preserved separately in commit 6649fd8. UI screenshots are in docs/screenshots.

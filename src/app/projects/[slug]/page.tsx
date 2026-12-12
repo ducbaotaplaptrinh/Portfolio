@@ -1,5 +1,6 @@
+import { readSiteContent } from "@/lib/site-content";
 import type { Metadata } from "next";
-import Image from "next/image";
+import { PortfolioImage } from "@/components/portfolio-image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import DatabaseSetup from "@/components/database-setup";
@@ -44,7 +45,7 @@ export default async function ProjectPage({ params }: Props) {
         active="projects"
         brandName={brandName}
         avatarUrl={content?.profile?.avatarUrl}
-        showProjects={content?.settings?.sections?.projects !== false}
+        showProjects={content?.settings?.sections?.projects !== false && !!content?.work.length}
       />
 
       <main className="w-full pt-16 bg-surface min-h-[calc(100vh-144px)]">
@@ -136,18 +137,7 @@ export default async function ProjectPage({ params }: Props) {
             </div>
           )}
 
-          {coverUrl && (
-            <div className="mt-10 bg-surface-container border border-outline-variant/60 shadow-sm overflow-hidden">
-              <Image
-                src={coverUrl}
-                alt={project.title}
-                width={1200}
-                height={750}
-                unoptimized
-                className="w-full h-auto block"
-              />
-            </div>
-          )}
+          {coverUrl && <PortfolioImage key={coverUrl} src={coverUrl} alt={project.title} className="mt-10 project-tile-image" width={1200} height={750}/>}
 
           <div className="mt-10">
             {bodyCopy ? (
@@ -164,6 +154,7 @@ export default async function ProjectPage({ params }: Props) {
       </main>
 
       <SiteFooter
+        description={readSiteContent(content?.settings?.content).footerText}
         brandName={brandName}
         email={content?.profile?.email}
         githubUrl={content?.settings?.socialLinks?.github || content?.profile?.githubUrl}

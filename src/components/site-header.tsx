@@ -26,17 +26,17 @@ export function SiteHeader({
 
   return (
     <header className="fixed top-0 inset-x-0 z-50 bg-surface/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)] border-b border-outline-variant/60">
-      <div className="h-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 flex items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-3 min-w-0 shrink-0">
-          <BrandMonogram className="w-8 h-8 shrink-0" />
-          <span className="font-headline font-semibold text-sm sm:text-base tracking-tight text-on-surface truncate max-w-[140px] sm:max-w-none">
+      <div className="h-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 flex items-center justify-between gap-2 sm:gap-4">
+        <Link href="/" className="flex items-center gap-2 min-w-0 shrink">
+          <BrandMonogram className="hidden min-[400px]:block w-8 h-8 shrink-0" />
+          <span className="font-headline font-semibold text-sm sm:text-base tracking-tight text-on-surface truncate max-w-[90px] min-[400px]:max-w-[140px] sm:max-w-[240px]">
             {brandName}
           </span>
         </Link>
 
         <nav
           aria-label="Điều hướng chính"
-          className="flex items-center gap-1 sm:gap-2 overflow-x-auto"
+          className="flex items-center gap-1 sm:gap-2 shrink-0 whitespace-nowrap"
         >
           <Link href="/" aria-current={active === "home" ? "page" : undefined} className={linkClass(active === "home")}>
             Trang chủ
@@ -81,10 +81,7 @@ export function SiteHeader({
                 {initials}
               </div>
             )}
-            <span
-              className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-tertiary rounded-full ring-2 ring-surface"
-              aria-hidden="true"
-            />
+
           </div>
         </div>
       </div>

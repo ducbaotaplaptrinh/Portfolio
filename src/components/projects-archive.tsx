@@ -1,4 +1,5 @@
 "use client";
+import { PortfolioImage } from "./portfolio-image";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -129,7 +130,7 @@ export function ProjectsArchive({
           </div>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-            <div className="relative flex items-center bg-surface-container-low h-10 px-3 min-w-[240px] border border-outline-variant/60">
+            <div className="relative flex items-center bg-surface-container-low h-10 px-3 min-w-0 w-full sm:w-auto border border-outline-variant/60">
               <IconSearch className="w-4 h-4 text-secondary mr-2 shrink-0" />
               <input
                 type="text"
@@ -166,39 +167,13 @@ export function ProjectsArchive({
               const demo = safeUrl(project.demoUrl);
               const repo = safeUrl(project.githubUrl);
               const attached = projectSkillsMap[project.id] ?? [];
-              const timeLabel = formatPeriod(project.startDate, project.endDate);
 
               return (
                 <article
                   key={project.id}
-                  className="flex flex-col bg-surface-container-low hover:bg-surface-container transition-all duration-200 group shadow-sm border border-outline-variant/60"
+                  className="project-tile flex flex-col bg-surface-container-low group shadow-sm border border-outline-variant/60"
                 >
-                  <div className="relative h-48 w-full overflow-hidden bg-surface-container-high">
-                    {thumbnail ? (
-                      <Image
-                        src={thumbnail}
-                        alt={project.title}
-                        width={640}
-                        height={384}
-                        unoptimized
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center bg-surface-container-high text-on-surface-variant/30 font-mono text-4xl font-semibold">
-                        {project.title.charAt(0).toLocaleUpperCase("vi")}
-                      </div>
-                    )}
-                    <div className="absolute top-3 left-3 bg-on-surface/90 text-surface text-[11px] font-mono px-2 py-0.5 backdrop-blur-sm">
-                      {project.role || "CASE STUDY"}
-                      {timeLabel ? ` // ${timeLabel}` : ""}
-                    </div>
-                    {project.featured && (
-                      <div className="absolute top-3 right-3 bg-primary text-on-primary text-[11px] font-semibold px-2 py-0.5">
-                        Nổi bật
-                      </div>
-                    )}
-                  </div>
-
+                  {thumbnail && <PortfolioImage key={thumbnail} src={thumbnail} className="relative h-48 w-full overflow-hidden bg-surface-container-high"/>}
                   <div className="p-5 flex-1 flex flex-col justify-between">
                     <div>
                       <div className="flex items-baseline justify-between gap-2 mb-2">
@@ -223,7 +198,7 @@ export function ProjectsArchive({
                       )}
                     </div>
 
-                    <div className="pt-3 border-t border-outline-variant/60 flex items-center justify-between gap-2">
+                    <div className="pt-3 border-t border-outline-variant/60 flex flex-wrap items-center justify-between gap-3">
                       <Link
                         href={`/projects/${project.slug}`}
                         className="text-xs font-mono text-on-surface-variant hover:text-primary transition-colors"

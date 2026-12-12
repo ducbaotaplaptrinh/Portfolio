@@ -1,3 +1,4 @@
+import { settingsColumns } from "@/db/settings-columns";
 import Image from "next/image";
 import Link from "next/link";
 import { asc } from "drizzle-orm";
@@ -119,7 +120,7 @@ export default async function Admin({
       database().select().from(experiences).orderBy(asc(experiences.displayOrder)),
       database().select().from(education).orderBy(asc(education.startDate)),
       database().select().from(mediaAssets),
-      database().select().from(siteSettings).limit(2),
+      database().select(settingsColumns()).from(siteSettings).limit(2),
     ]);
 
   const ownerProfile = profile[0];
