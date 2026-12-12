@@ -67,6 +67,7 @@ export const projectSchema = z
     summary: z.string().trim().min(1, "Vui lòng nhập tóm tắt dự án").max(1000),
     status: z.enum(["draft", "published", "archived"]),
     content: z.string().trim().max(50000).optional().default(""),
+    description: z.string().trim().max(10000).optional().transform(value => value === undefined ? undefined : value || null),
     displayOrder: z.coerce.number().int().min(0).max(100000).default(0),
     featured: z.boolean().default(false),
     role: optionalText(200),

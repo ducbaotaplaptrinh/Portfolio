@@ -33,3 +33,9 @@ Profiles, experiences, education, media assets, site settings và contact messag
 ## Tình trạng
 
 Trang public chỉ truy vấn dự án published. `/admin` có đăng nhập Google và tạo/xóa dự án cơ bản; các chức năng CMS còn lại, contact form, kiểm thử database và các kiểm tra bảo mật/performance cần hoàn thành trước khi triển khai. Bảng Auth.js đã được tạo, hiện xác thực dùng phiên JWT và chưa kết nối Drizzle Adapter. Chưa có seed hoặc dữ liệu thật.
+
+## Tải ảnh dự án
+
+Khi chạy trên máy hoặc máy chủ có ổ đĩa bền vững, Admin → Dự án cho phép chọn ảnh JPEG, PNG hoặc WebP tối đa 4 MiB. Ảnh được kiểm tra, chuyển sang WebP và lưu trong `public/uploads/projects`; URL và metadata được lưu vào database. Nhấn **Lưu dự án** sau khi tải ảnh lên. Ảnh được phục vụ qua `/api/uploads/projects/...`, và là công khai với người có đường dẫn kể cả khi dự án là bản nháp.
+
+**Vercel:** Hệ thống tệp của Vercel không lưu bền vững các tệp được ghi lúc chạy, nên upload trực tiếp trên Vercel bị tắt để tránh mất ảnh. Nếu muốn ảnh local xuất hiện trên bản Vercel, sao chép tệp vào repository và deploy lại; chỉ thêm ảnh bạn muốn công khai. Database và thư mục ảnh phải được backup cùng nhau. Xóa metadata trong Admin không xóa tệp gốc.

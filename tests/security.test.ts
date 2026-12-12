@@ -57,3 +57,11 @@ test("project skill IDs parser filters non-UUID values and deduplicates", () => 
   form.append("skillIds", "invalid-id");
   assert.deepEqual(parseProjectSkillIds(form), [id]);
 });
+
+test("project description is optional and validated", () => {
+  const valid = { title:"Dự án",slug:"du-an",summary:"Tóm tắt",status:"draft" };
+  const absent = projectSchema.parse(valid);
+  assert.equal(absent.description,undefined);
+  assert.equal(projectSchema.parse({...valid,description:" Chi tiết "}).description,"Chi tiết");
+  assert.equal(projectSchema.safeParse({...valid,description:"x".repeat(10001)}).success,false);
+});

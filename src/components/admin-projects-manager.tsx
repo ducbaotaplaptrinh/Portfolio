@@ -94,6 +94,19 @@ export function AdminProjectsManager({
   const [titleValue, setTitleValue] = useState("");
   const [slugValue, setSlugValue] = useState("");
   const [thumbValue, setThumbValue] = useState("");
+  const [uploadPending, setUploadPending] = useState(false);
+  const [uploadMessage, setUploadMessage] = useState("");
+  async function uploadCover(file: File) {
+    setUploadPending(true); setUploadMessage("");
+    try {
+      const body = new FormData(); body.set("file", file);
+      const response = await fetch("/api/admin/upload", { method: "POST", body });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Không thể tải ảnh lên.");
+      setThumbValue(result.url); setUploadMessage("Đã tải ảnh lên. Hãy lưu dự án để áp dụng.");
+    } catch (error) { setUploadMessage(error instanceof Error ? error.message : "Không thể tải ảnh lên."); }
+    finally { setUploadPending(false); }
+  }
   const [selectedSkillIds, setSelectedSkillIds] = useState<string[]>([]);
   const [selectedRowIds, setSelectedRowIds] = useState<string[]>([]);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
@@ -140,6 +153,7 @@ export function AdminProjectsManager({
     setTitleValue("");
     setSlugValue("");
     setThumbValue("");
+    setUploadMessage("");
     setSelectedSkillIds([]);
     setDrawerOpen(true);
   }
@@ -149,6 +163,7 @@ export function AdminProjectsManager({
     setTitleValue(project.title);
     setSlugValue(project.slug);
     setThumbValue(project.thumbnailUrl ?? "");
+    setUploadMessage("");
     setSelectedSkillIds(projectSkillIds[project.id] ?? []);
     setDrawerOpen(true);
   }
@@ -797,6 +812,11 @@ export function AdminProjectsManager({
               </div>
 
               <div className="flex flex-col gap-1.5">
+                <label htmlFor="project-description" className="text-xs font-semibold uppercase tracking-wider text-on-surface">Mô tả chi tiết</label>
+                <textarea id="project-description" name="description" maxLength={10000} rows={4} defaultValue={editing?.description ?? ""} className="carbon-input resize-y" />
+              </div>
+
+              <div className="flex flex-col gap-1.5">
                 <label className="text-xs font-semibold uppercase tracking-wider text-on-surface">
                   Nội dung Case Study
                 </label>
@@ -856,6 +876,11 @@ export function AdminProjectsManager({
                   placeholder="/images/project-cover.png hoặc https://..."
                   className="carbon-input font-mono text-xs"
                 />
+                <label className="text-xs font-semibold text-on-surface" htmlFor="project-cover-upload">Tải ảnh từ máy (JPEG, PNG, WebP; tối đa 4 MB)</label>
+                <input id="project-cover-upload" type="file" accept="image/jpeg,image/png,image/webp" disabled={uploadPending} onChange={event => { const file = event.target.files?.[0]; if (file) void uploadCover(file); event.currentTarget.value = ""; }} className="carbon-input text-xs" />
+                <p className="text-xs text-on-surface-variant">Ảnh lưu trong thư mục dự án trên máy chủ. Lưu dự án sau khi tải ảnh lên. Chức năng này không hoạt động trực tiếp trên Vercel.</p>
+                {uploadPending && <p role="status" className="text-xs">Đang tải ảnh…</p>}
+                {uploadMessage && <p role="status" className="text-xs text-on-surface">{uploadMessage}</p>}
                 {imageAssets.length > 0 && (
                   <select
                     aria-label="Chọn nhanh từ thư viện tài nguyên"
@@ -934,7 +959,7 @@ export function AdminProjectsManager({
               </button>
               <button
                 type="submit"
-                disabled={savePending}
+                disabled={savePending || uploadPending}
                 className="px-5 py-2.5 bg-primary text-on-primary hover:bg-on-primary-fixed-variant text-xs font-semibold uppercase tracking-wider transition-colors"
               >
                 {savePending ? "Đang lưu…" : editing ? "Lưu thay đổi" : "Tạo dự án"}
