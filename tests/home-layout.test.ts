@@ -1,0 +1,11 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { HomeView } from "../src/components/home-view";
+import { portfolioFixture,completeFixture } from "./fixtures/portfolio";
+(globalThis as unknown as {React:typeof React}).React=React;
+const render=(data:Parameters<typeof HomeView>[0]["data"])=>renderToStaticMarkup(React.createElement(HomeView,{data}));
+test("name-only profiles hide empty sections and project actions",()=>{const html=render(portfolioFixture());for(const id of ["featured-work","about","skills","experience","education"])assert.equal(html.includes(`id="${id}"`),false);assert.equal(html.includes('href="#featured-work"'),false);assert.equal(html.includes('class="hero-portrait"'),false);assert.equal(html.includes('JavaScript'),true);});
+test("failed data renders retry instead of false zero metrics",()=>{const html=render(null);assert.equal(html.includes("Không thể tải dữ liệu"),true);assert.equal(html.includes("Thử lại"),true);assert.equal(html.includes("PUBLISHED"),false);});
+test("missing project images use text cards and populated sections render",()=>{const html=render(completeFixture());assert.equal(html.includes('id="featured-work"'),true);assert.equal(html.includes('id="about"'),true);assert.equal(html.includes('id="skills"'),true);assert.equal(html.includes('project-tile--text'),true);assert.equal(html.includes('DỰ ÁN CÔNG KHAI'),false);});
